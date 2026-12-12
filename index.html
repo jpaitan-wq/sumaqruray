@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sumaq-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <title>SumaqRuray | Soluciones Digitales Integrales</title>
+  <meta name="description" content="SumaqRuray: Implementación de webs, apps, sistemas web, instalación remota de software, formateo de computadoras y capacitación profesional.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="assets/images/logo.svg" alt="SumaqRuray" id="header-logo">
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="nav-links">
+          <a href="#hero">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#enfoque">Enfoque</a>
+          <a href="#capacitacion">Capacitación</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#contacto">Contacto</a>
+          <a href="https://campus.sumaqruray.com" class="nav-campus" target="_blank" rel="noopener noreferrer">Campus</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content reveal">
+      <span class="hero-kicker">Soluciones digitales para ti</span>
+      <h1>Construimos tu <span class="highlight">presencia digital</span></h1>
+      <p>Desde el desarrollo de sitios web y aplicaciones móviles hasta soporte remoto, formateo de equipos y capacitación para profesionales. Llevamos tu empresa al siguiente nivel.</p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn btn-primary">Conocer servicios</a>
+        <a href="#contacto" class="btn btn-outline">Contactar</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" style="--delay: 0.2s;">
+      <div class="floating-card card-1"><span class="dot"></span> Desarrollo Web</div>
+      <div class="floating-card card-2"><span class="dot"></span> Apps Móviles</div>
+      <div class="floating-card card-3"><span class="dot"></span> Soporte Remoto</div>
+      <div class="floating-card card-4"><span class="dot"></span> Capacitaciones</div>
+    </div>
+  </section>
+
+  <!-- ===== Servicios ===== -->
+  <section class="section servicios" id="servicios">
+    <div class="container">
+      <div class="servicios-layout">
+        <div class="servicios-intro reveal">
+          <span class="section-label">Qué hacemos</span>
+          <h2 class="section-title">Nuestros servicios</h2>
+          <p class="section-subtitle">Tecnología a la medida de empresas y profesionales.</p>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="servicios-prev" type="button" aria-label="Servicio anterior" aria-controls="servicios-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-btn" id="servicios-next" type="button" aria-label="Siguiente servicio" aria-controls="servicios-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="servicios-viewport" id="servicios-viewport" role="region" aria-label="Carrusel de servicios" tabindex="0">
+          <div class="servicios-track" id="servicios-track">
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-web.svg" alt="Web" class="icono">
+              <h3>Desarrollo Web</h3>
+              <p>Sitios corporativos, tiendas online y portales a medida, modernos y responsivos.</p>
+            </div>
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-app.svg" alt="App" class="icono">
+              <h3>Apps Móviles</h3>
+              <p>Aplicaciones para iOS y Android con diseño limpio y experiencia fluida.</p>
+            </div>
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-sistema.svg" alt="Sistema" class="icono">
+              <h3>Sistemas Web</h3>
+              <p>ERP, CRM y plataformas de gestión para automatizar procesos y crecer.</p>
+            </div>
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-remoto.svg" alt="Remoto" class="icono">
+              <h3>Instalación Remota</h3>
+              <p>Configuración e instalación de software desde cualquier lugar.</p>
+            </div>
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-formateo.svg" alt="Formateo" class="icono">
+              <h3>Formateo de PCs</h3>
+              <p>Mantenimiento, limpieza y optimización de computadoras para máximo rendimiento.</p>
+            </div>
+            <div class="servicio-card reveal">
+              <img src="assets/icons/icon-capacitacion.svg" alt="Capacitación" class="icono">
+              <h3>Capacitación</h3>
+              <p>Entrenamientos prácticos para profesionales y equipos en herramientas digitales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Enfoque ===== -->
+  <section class="section enfoque" id="enfoque">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Cómo trabajamos</span>
+        <h2 class="section-title">Nuestro enfoque</h2>
+        <p class="section-subtitle">Cada proyecto sigue una ruta clara: del diagnóstico al resultado medible.</p>
+      </div>
+
+      <div class="enfoque-grid">
+        <div class="enfoque-item reveal reveal-left" data-num="01">
+          <h3>Diagnóstico</h3>
+          <p>Analizamos tus necesidades reales y definimos el alcance del proyecto.</p>
+        </div>
+        <div class="enfoque-item reveal reveal-up" data-num="02">
+          <h3>Diseño</h3>
+          <p>Creamos la arquitectura y experiencia de usuario de tu solución digital.</p>
+        </div>
+        <div class="enfoque-item reveal reveal-right" data-num="03">
+          <h3>Implementación</h3>
+          <p>Desarrollamos e instalamos la tecnología con estándares de calidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Capacitación ===== -->
+  <section class="section capacitacion" id="capacitacion">
+    <div class="container">
+      <div class="servicios-layout">
+        <div class="servicios-intro reveal">
+          <span class="section-label">Capacitación profesional</span>
+          <h2 class="section-title">Entrena a tu equipo</h2>
+          <p class="section-subtitle">Cursos prácticos en desarrollo web, apps, sistemas y soporte técnico.</p>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="capacitacion-prev" type="button" aria-label="Curso anterior" aria-controls="capacitacion-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-btn" id="capacitacion-next" type="button" aria-label="Siguiente curso" aria-controls="capacitacion-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="servicios-viewport" id="capacitacion-viewport" role="region" aria-label="Carrusel de capacitación" tabindex="0">
+          <div class="servicios-track" id="capacitacion-track">
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-web.svg" alt="Web" class="icono">
+              <h3>Desarrollo Web</h3>
+              <p>HTML, CSS, JavaScript y frameworks modernos para crear sitios profesionales.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-app.svg" alt="App" class="icono">
+              <h3>Apps Móviles</h3>
+              <p>Desarrollo multiplataforma para iOS y Android desde cero.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-sistema.svg" alt="Sistema" class="icono">
+              <h3>Sistemas Web</h3>
+              <p>Implementación y uso de ERP, CRM y plataformas de gestión empresarial.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-formateo.svg" alt="Soporte" class="icono">
+              <h3>Soporte Técnico</h3>
+              <p>Mantenimiento de equipos, formateo y solución de problemas de hardware y software.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-ia.svg" alt="IA generativa" class="icono">
+              <h3>IA generativa y copilotos</h3>
+              <p>Uso de herramientas de IA y asistentes como Copilot en el día a día laboral.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-negocio.svg" alt="IA aplicada a áreas de negocio" class="icono">
+              <h3>IA aplicada a áreas de negocio</h3>
+              <p>Talleres específicos para finanzas, compras, ventas, selección de personal, gestión legal o docencia.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-excel.svg" alt="Excel avanzado" class="icono">
+              <h3>Excel avanzado y análisis de datos</h3>
+              <p>Tablas dinámicas, macros, limpieza de datos y modelos analíticos.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-bi.svg" alt="Business Intelligence" class="icono">
+              <h3>Business Intelligence y visualización</h3>
+              <p>Power BI, data storytelling y diseño de tableros gerenciales.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+            <div class="cap-card reveal">
+              <img src="assets/icons/icon-ofimatica.svg" alt="Ofimática" class="icono">
+              <h3>Ofimática Nivel Avanzado</h3>
+              <p>Word, Excel y PowerPoint con funciones avanzadas aplicadas al trabajo profesional.</p>
+              <div class="curso-niveles" aria-label="Niveles del curso">
+                <span>Inicio</span><span>Intermedio</span><span>Avanzado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Certificación ===== -->
+  <section class="section certificacion" id="certificacion">
+    <div class="container">
+      <div class="cert-card reveal">
+        <div class="cert-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="9" r="5"/>
+            <path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>
+            <path d="m10 9 1.5 1.5L14 7.5"/>
+          </svg>
+        </div>
+        <div class="cert-body">
+          <span class="section-label">SumaqCampus</span>
+          <h2 class="section-title">Certificación al culminar cada curso</h2>
+          <p>Cada curso autoformativo que completes en nuestro campus virtual incluye un certificado digital que acredita las competencias adquiridas.</p>
+          <ul class="cert-puntos">
+            <li>Cursos 100% autoformativos</li>
+            <li>Aprende a tu propio ritmo</li>
+            <li>Certificado digital por curso culminado</li>
+          </ul>
+        </div>
+        <a href="#capacitacion" class="btn btn-primary cert-cta">Ver cursos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonios ===== -->
+  <section class="section testimonios" id="testimonios">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Voces de confianza</span>
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Empresas y profesionales que ya crecieron con nosotros.</p>
+      </div>
+
+      <div class="testimonio-grid">
+        <div class="testimonio-card reveal reveal-left">
+          <blockquote>"SumaqRuray transformó nuestra presencia digital con una web rápida, moderna y efectiva. El proceso fue transparente y sin complicaciones."</blockquote>
+          <cite>
+            <strong>Lucía Mendoza</strong>
+            <span>Gerente, Andina Comercial</span>
+          </cite>
+        </div>
+        <div class="testimonio-card reveal reveal-up">
+          <blockquote>"Gracias a su capacitación en sistemas web, ahora automatizamos procesos que antes nos tomaban horas cada semana."</blockquote>
+          <cite>
+            <strong>Jorge Córdova</strong>
+            <span>Director, TecnoPerú SAC</span>
+          </cite>
+        </div>
+        <div class="testimonio-card reveal reveal-right">
+          <blockquote>"El servicio de instalación remota nos ahorró tiempo y desplazamientos. Muy eficientes y atentos."</blockquote>
+          <cite>
+            <strong>Carla Rojas</strong>
+            <span>Coordinadora, SaludPlus</span>
+          </cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section class="section contacto" id="contacto">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Hablemos</span>
+        <h2 class="section-title">Contáctanos</h2>
+        <p class="section-subtitle">Cuéntanos sobre tu proyecto y te asesoramos sin compromiso.</p>
+      </div>
+
+      <div class="contacto-grid">
+        <div class="contact-info reveal">
+          <h3>Información de contacto</h3>
+          <p>Estamos listos para impulsar tu negocio con soluciones digitales a la medida.</p>
+
+          <div class="contact-item">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <h4>Correo</h4>
+              <p>contacto@sumaqruray.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21z"/></svg>
+            <div>
+              <h4>WhatsApp</h4>
+              <p>931 470 835 - 942 217 578</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"><circle cx="12" cy="10" r="3"/></circle></path></svg>
+            <div>
+              <h4>Ubicación</h4>
+              <p>Psj. Bermudez SN - Huancavelica</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <form id="contact-form" action="https://formsubmit.co/jpaitan@huancavelica.edu.pe" method="POST">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="correo@empresa.com" required>
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="web">Desarrollo Web</option>
+                <option value="app">Apps Móviles</option>
+                <option value="sistema">Sistemas Web</option>
+                <option value="remoto">Instalación Remota</option>
+                <option value="formateo">Formateo de PCs</option>
+                <option value="capacitacion">Capacitación Profesional</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+            </div>
+            <button type="submit" class="btn-send">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo-light.svg" alt="SumaqRuray">
+          <p>Soluciones digitales integrales para empresas y profesionales en Perú.</p>
+          <div class="footer-social" aria-label="Redes sociales">
+            <a href="https://www.facebook.com/sumaqruraydocente" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/sumaqruraydocente" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@sumaqruraydocente" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5v3a8 8 0 0 1-5-2v6a7 7 0 1 1-7-7z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Desarrollo Web</a></li>
+            <li><a href="#servicios">Apps Móviles</a></li>
+            <li><a href="#servicios">Sistemas Web</a></li>
+            <li><a href="#servicios">Instalación Remota</a></li>
+            <li><a href="#servicios">Formateo de PCs</a></li>
+            <li><a href="#servicios">Capacitación Profesional</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#enfoque">Nuestro enfoque</a></li>
+            <li><a href="#capacitacion">Capacitación</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SumaqRuray. Todos los derechos reservados.</p>
+        <p>SR · Soluciones digitales para ti.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/51931470835?text=Hola%2C%20SumaqRuray%2C%20tengo%20varias%20consultas%20de%20su%20empresa..."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
